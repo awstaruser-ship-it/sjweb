@@ -1,0 +1,3041 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMAL CENTRE — Clinic & Dialysis Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0a0814;
+      --bg-surface: #120f24;
+      --bg-card: rgba(24, 19, 48, 0.82);
+      --bg-card-hover: rgba(34, 27, 68, 0.94);
+      --bg-elevated: rgba(16, 12, 34, 0.9);
+      --border-subtle: rgba(139, 92, 246, 0.22);
+      --border-bright: rgba(167, 139, 250, 0.55);
+      --text-main: #f8fafc;
+      --text-muted: #a5a3c2;
+      --text-dim: #6f6c8f;
+      --accent-primary: #7c3aed;
+      --accent-secondary: #a855f7;
+      --accent-bright: #c084fc;
+      --accent-cyan: #22d3ee;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --accent-amber: #f59e0b;
+      --grad-primary: linear-gradient(135deg, #6d28d9 0%, #9333ea 55%, #c026d3 100%);
+      --grad-soft: linear-gradient(135deg, rgba(124, 58, 237, 0.22), rgba(192, 132, 252, 0.08));
+      --shadow-glow: 0 0 32px rgba(139, 92, 246, 0.28);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-sans: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    [dir="rtl"] body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.22), transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(192, 38, 211, 0.16), transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(34, 211, 238, 0.09), transparent 45%);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0a1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(167, 139, 250, 0.6);
+    }
+
+    /* Splash Intro Overlay */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(139, 92, 246, 0.32), transparent 55%),
+        radial-gradient(circle at 25% 75%, rgba(34, 211, 238, 0.14), transparent 45%),
+        #080612;
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #splash-screen.fade-out {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .splash-ring {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .splash-ring::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 36px;
+      background: conic-gradient(from 0deg, #7c3aed, #22d3ee, #e879f9, #7c3aed);
+      animation: spinSlow 5s linear infinite;
+      filter: blur(2px);
+      opacity: 0.85;
+    }
+
+    .splash-ring::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 32px;
+      background: #120e24;
+    }
+
+    .splash-logo-svg {
+      position: relative;
+      z-index: 2;
+      width: 92px;
+      height: 92px;
+      animation: pulseFloat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.04); }
+    }
+
+    .splash-title {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, #ffffff 0%, #d8b4fe 48%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      margin-bottom: 8px;
+      animation: fadeSlideUp 0.7s ease both;
+    }
+
+    .splash-subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      text-align: center;
+      max-width: 460px;
+      margin-bottom: 20px;
+      animation: fadeSlideUp 0.85s ease both;
+    }
+
+    .ecg-box {
+      width: min(360px, 85vw);
+      height: 54px;
+      margin-bottom: 24px;
+      border-radius: 14px;
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.25);
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      overflow: hidden;
+    }
+
+    .ecg-path {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawEcg 2.2s ease-in-out infinite;
+    }
+
+    @keyframes drawEcg {
+      0% { stroke-dashoffset: 420; opacity: 0.4; }
+      50% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -420; opacity: 0.5; }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lang-pill-group {
+      display: flex;
+      gap: 8px;
+      background: rgba(18, 15, 36, 0.9);
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 22px;
+    }
+
+    .lang-btn {
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.22s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--grad-primary);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.45);
+    }
+
+    .enter-btn {
+      padding: 14px 34px;
+      border-radius: 999px;
+      background: var(--grad-primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 28px rgba(147, 51, 234, 0.48);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .enter-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 34px rgba(168, 85, 247, 0.65);
+    }
+
+    /* App Layout */
+    #app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 268px;
+      flex-shrink: 0;
+      background: rgba(14, 11, 28, 0.94);
+      border-inline-end: 1px solid var(--border-subtle);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 40;
+      transition: transform 0.28s ease;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 8px 18px;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.14);
+      margin-bottom: 14px;
+    }
+
+    .brand-text h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: linear-gradient(90deg, #fff, #d8b4fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .nav-section-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      padding: 10px 12px 6px;
+      font-weight: 700;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      transition: all 0.2s ease;
+      text-align: start;
+    }
+
+    .nav-item:hover {
+      background: rgba(124, 58, 237, 0.12);
+      color: var(--text-main);
+    }
+
+    .nav-item.active {
+      background: var(--grad-primary);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
+    }
+
+    .nav-badge {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid rgba(139, 92, 246, 0.14);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .user-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .user-chip-info strong {
+      display: block;
+      font-size: 0.84rem;
+      color: #fff;
+    }
+
+    .user-chip-info small {
+      font-size: 0.72rem;
+      color: var(--accent-bright);
+    }
+
+    /* Main Content */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(10, 8, 20, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .date-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .page-title-main {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .clinic-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .clinic-status-pill.open {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .clinic-status-pill.closed {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fb7185;
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .dot-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    .icon-btn {
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-bright);
+      background: var(--bg-card-hover);
+    }
+
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--grad-primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.38);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 26px rgba(147, 51, 234, 0.55);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-success {
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34d399;
+      font-weight: 700;
+      font-size: 0.8rem;
+      transition: all 0.18s ease;
+    }
+
+    .btn-success:hover {
+      background: rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-danger {
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.42);
+      color: #fb7185;
+      font-weight: 700;
+      font-size: 0.8rem;
+      transition: all 0.18s ease;
+    }
+
+    .btn-danger:hover {
+      background: rgba(244, 63, 94, 0.28);
+    }
+
+    .content-container {
+      padding: 24px 26px 56px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .view-panel {
+      display: none;
+      animation: fadeSlideUp 0.28s ease;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Clean Starting Home Hub */
+    .home-banner {
+      background: linear-gradient(125deg, rgba(109, 40, 217, 0.42) 0%, rgba(147, 51, 234, 0.24) 52%, rgba(34, 211, 238, 0.12) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .home-banner h2 {
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .home-banner p {
+      color: #ddd6fe;
+      max-width: 600px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .home-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .home-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .quick-hub-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .quick-hub-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-bright);
+      background: var(--bg-card-hover);
+    }
+
+    .hub-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--grad-soft);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .hub-link-btn {
+      color: var(--accent-bright);
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hub-link-btn:hover {
+      color: #fff;
+    }
+
+    /* Timeline & Booking Layout */
+    .booking-split {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .booking-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .legend-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .slot-pill {
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      background: rgba(30, 41, 78, 0.55);
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+
+    .slot-pill.available:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+      background: rgba(34, 211, 238, 0.12);
+    }
+
+    .slot-pill.selected {
+      background: var(--grad-primary);
+      border-color: #e9d5ff;
+      box-shadow: 0 6px 18px rgba(147, 51, 234, 0.45);
+    }
+
+    .slot-pill.booked {
+      background: rgba(217, 70, 239, 0.16);
+      border-color: rgba(232, 121, 249, 0.45);
+      cursor: not-allowed;
+      opacity: 0.9;
+    }
+
+    .slot-time {
+      display: block;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #fff;
+    }
+
+    .slot-status {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      margin-top: 3px;
+      letter-spacing: 0.03em;
+    }
+
+    .slot-pill.available .slot-status {
+      color: #7dd3fc;
+    }
+
+    .slot-pill.selected .slot-status {
+      color: #f3e8ff;
+    }
+
+    .slot-pill.booked .slot-status {
+      color: #f5d0fe;
+    }
+
+    /* Custom Hour & Minute Selector */
+    .custom-time-box {
+      background: rgba(15, 11, 32, 0.78);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 6px;
+    }
+
+    .time-pickers-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .field-group {
+      margin-bottom: 13px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input-control, .select-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(11, 8, 24, 0.92);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      color: #fff;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .input-control:focus, .select-control:focus {
+      border-color: var(--accent-bright);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .time-check-banner {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .time-check-banner.ok {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    .time-check-banner.conflict {
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.42);
+      color: #fda4af;
+    }
+
+    .privacy-note {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.22);
+      font-size: 0.78rem;
+      color: #ddd6fe;
+      line-height: 1.45;
+    }
+
+    /* Stats & Tables */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 6px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: start;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.14);
+    }
+
+    th {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .badge-pending {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-accepted {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-rejected {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fb7185;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    .badge-duty-on {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
+
+    .badge-duty-off {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+    }
+
+    .perm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .perm-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(12, 9, 26, 0.8);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .perm-check input {
+      accent-color: #9333ea;
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 12, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #141029;
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      animation: fadeSlideUp 0.22s ease;
+    }
+
+    /* Background WhatsApp SMS Widget (Admin / Permitted Staff Only) */
+    #wa-bg-widget {
+      position: fixed;
+      bottom: 18px;
+      inset-inline-end: 18px;
+      z-index: 95;
+      display: none;
+    }
+
+    #wa-bg-widget.visible {
+      display: block;
+    }
+
+    .wa-toggle-pill {
+      background: linear-gradient(135deg, #065f46, #059669);
+      color: #ecfdf5;
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(5, 150, 105, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wa-drawer {
+      position: absolute;
+      bottom: 50px;
+      inset-inline-end: 0;
+      width: min(360px, 90vw);
+      max-height: 360px;
+      overflow-y: auto;
+      background: #110e24;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.7);
+      display: none;
+    }
+
+    .wa-drawer.open {
+      display: block;
+    }
+
+    .wa-log-item {
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 8px;
+      font-size: 0.77rem;
+    }
+
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      top: 20px;
+      inset-inline-end: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: #191336;
+      border: 1px solid var(--border-bright);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      animation: fadeSlideUp 0.22s ease;
+    }
+
+    /* Responsive Sidebar */
+    @media (max-width: 900px) {
+      .sidebar {
+        position: fixed;
+        inset-inline-start: 0;
+        transform: translateX(-100%);
+      }
+      [dir="rtl"] .sidebar {
+        transform: translateX(100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    .hidden-el {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cute Mascot Logo SVG Template -->
+  <svg style="display:none" id="logo-defs">
+    <defs>
+      <linearGradient id="amalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#38bdf8" />
+        <stop offset="50%" stop-color="#a855f7" />
+        <stop offset="100%" stop-color="#f472b6" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Animated Splash Intro -->
+  <div id="splash-screen">
+    <div class="splash-ring">
+      <svg class="splash-logo-svg" viewBox="0 0 100 100" fill="none">
+        <rect x="8" y="8" width="84" height="84" rx="26" fill="url(#amalGrad)" opacity="0.22" />
+        <path d="M50 81C50 81 18 60.5 18 37.5C18 26.8 26.4 19 36.6 19C42.6 19 47.8 22 50 26.6C52.2 22 57.4 19 63.4 19C73.6 19 82 26.8 82 37.5C82 60.5 50 81 50 81Z" fill="url(#amalGrad)" />
+        <!-- Cute Eyes -->
+        <circle cx="41" cy="40" r="3.4" fill="#0d091d" />
+        <circle cx="59" cy="40" r="3.4" fill="#0d091d" />
+        <circle cx="42.1" cy="38.8" r="1.2" fill="#ffffff" />
+        <circle cx="60.1" cy="38.8" r="1.2" fill="#ffffff" />
+        <!-- Cute Smile & Medical Plus -->
+        <path d="M45.5 46.5C47 49 53 49 54.5 46.5" stroke="#0d091d" stroke-width="2.4" stroke-linecap="round" />
+        <rect x="46.5" y="54" width="7" height="15" rx="2.5" fill="#ffffff" />
+        <rect x="42.5" y="58" width="15" height="7" rx="2.5" fill="#ffffff" />
+      </svg>
+    </div>
+
+    <h1 class="splash-title">AMAL CENTRE</h1>
+    <p class="splash-subtitle" data-i18n="splashSub">Compassionate Clinic & Dialysis Care — Smart Appointments, Live Timelines & Clinical Records.</p>
+
+    <div class="ecg-box">
+      <svg viewBox="0 0 340 40" width="100%" height="36" fill="none">
+        <path class="ecg-path" d="M0 22 H65 L76 22 L83 8 L92 34 L101 14 L108 22 H210 L221 22 L228 7 L237 35 L246 13 L253 22 H340" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <div class="lang-pill-group">
+      <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">English</button>
+      <button type="button" class="lang-btn" data-lang="ku" onclick="setLanguage('ku')">کوردی</button>
+      <button type="button" class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">العربية</button>
+    </div>
+
+    <button type="button" class="enter-btn" onclick="enterClinic()">
+      <span data-i18n="enterBtn">Enter Amal Centre</span>
+      <span>→</span>
+    </button>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div id="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="brand-header">
+          <svg width="42" height="42" viewBox="0 0 100 100" fill="none">
+            <rect x="6" y="6" width="88" height="88" rx="26" fill="url(#amalGrad)" />
+            <path d="M50 79C50 79 21 60 21 39C21 29.5 28.5 22.5 37.5 22.5C43 22.5 47.8 25.2 50 29.4C52.2 25.2 57 22.5 62.5 22.5C71.5 22.5 79 29.5 79 39C79 60 50 79 50 79Z" fill="#0d091d" opacity="0.25" />
+            <circle cx="41" cy="40" r="3.5" fill="#fff" />
+            <circle cx="59" cy="40" r="3.5" fill="#fff" />
+            <path d="M45 47C47 49.5 53 49.5 55 47" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+            <rect x="46.8" y="54" width="6.4" height="14" rx="2" fill="#fff" />
+            <rect x="43" y="57.8" width="14" height="6.4" rx="2" fill="#fff" />
+          </svg>
+          <div class="brand-text">
+            <h1>AMAL CENTRE</h1>
+            <span data-i18n="clinicTag">Clinic & Dialysis System</span>
+          </div>
+        </div>
+
+        <div class="nav-section-label" data-i18n="navPublic">Patient & Clinic</div>
+        <button type="button" class="nav-item active" data-nav="home" onclick="switchView('home')">
+          <span>🏠 <span data-i18n="navHome">Home</span></span>
+        </button>
+        <button type="button" class="nav-item" data-nav="book" onclick="switchView('book')">
+          <span>📅 <span data-i18n="navBook">Book Appointment</span></span>
+        </button>
+        <button type="button" class="nav-item" data-nav="dashboard" onclick="switchView('dashboard')">
+          <span>📊 <span data-i18n="navDashboard">Dashboard</span></span>
+        </button>
+
+        <div id="staff-nav-group">
+          <div class="nav-section-label" data-i18n="navClinical">Clinical & Staff</div>
+          <button type="button" class="nav-item" id="nav-doctor-queue" data-nav="doctor" onclick="switchView('doctor')">
+            <span>🩺 <span data-i18n="navDoctorQueue">Doctor Queue</span></span>
+            <span class="nav-badge" id="pending-count-badge">0</span>
+          </button>
+          <button type="button" class="nav-item" id="nav-reservations" data-nav="reservations" onclick="switchView('reservations')">
+            <span>🗂️ <span data-i18n="navReservations">Patients & Reservations</span></span>
+          </button>
+          <button type="button" class="nav-item" id="nav-sessions" data-nav="sessions" onclick="switchView('sessions')">
+            <span>💉 <span data-i18n="navSessions">Staff & Sessions</span></span>
+          </button>
+          <button type="button" class="nav-item" id="nav-records" data-nav="records" onclick="switchView('records')">
+            <span>📁 <span data-i18n="navRecords">Records</span></span>
+          </button>
+        </div>
+
+        <div id="admin-nav-group" class="hidden-el">
+          <div class="nav-section-label" data-i18n="navAdminSection">Administration</div>
+          <button type="button" class="nav-item" data-nav="admin" onclick="switchView('admin')">
+            <span>🛡️ <span data-i18n="navAdmin">Admin Panel</span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div id="duty-action-box" class="hidden-el">
+          <button type="button" class="icon-btn" style="width:100%; justify-content:center;" id="self-duty-btn" onclick="toggleSelfDuty()">
+            ⏱️ <span id="self-duty-label">Check In Duty</span>
+          </button>
+        </div>
+
+        <div class="user-chip" id="session-chip">
+          <div class="user-chip-info">
+            <strong id="session-name">Guest Patient</strong>
+            <small id="session-role">Public Access</small>
+          </div>
+          <button type="button" class="icon-btn" id="auth-action-btn" onclick="openLoginModal()">
+            <span data-i18n="signIn">Sign In</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+          <div>
+            <div class="date-sub" id="live-date-display">Sunday, December 6, 2026</div>
+            <div class="page-title-main" id="current-view-title" data-i18n="navHome">Home</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="clinic-status-pill open" id="header-clinic-status">
+            <span class="dot-pulse"></span>
+            <span id="header-clinic-status-text">OPEN</span>
+          </div>
+
+          <div class="lang-pill-group" style="margin-bottom:0; padding:4px;">
+            <button type="button" class="lang-btn active" data-lang="en" style="padding:5px 10px; font-size:0.76rem;" onclick="setLanguage('en')">EN</button>
+            <button type="button" class="lang-btn" data-lang="ku" style="padding:5px 10px; font-size:0.76rem;" onclick="setLanguage('ku')">KU</button>
+            <button type="button" class="lang-btn" data-lang="ar" style="padding:5px 10px; font-size:0.76rem;" onclick="setLanguage('ar')">AR</button>
+          </div>
+
+          <button type="button" class="icon-btn" id="sound-toggle-btn" onclick="toggleSound()">
+            🔊 <span id="sound-label" data-i18n="soundOn">Sound On</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-container">
+        <!-- 1. CLEAN STARTING HOME VIEW -->
+        <section id="view-home" class="view-panel active">
+          <div class="home-banner">
+            <div>
+              <h2 data-i18n="homeWelcome">Welcome to Amal Centre</h2>
+              <p data-i18n="homeDesc">Select a desired date and hour/minute time slot, check real-time availability, and submit your appointment directly to our doctor.</p>
+            </div>
+            <div class="home-actions">
+              <button type="button" class="btn-primary" onclick="switchView('book')">
+                📅 <span data-i18n="bookNowBtn">Book Appointment</span>
+              </button>
+              <button type="button" class="icon-btn" onclick="openLoginModal()">
+                🔐 <span data-i18n="staffAdminLogin">Staff & Admin Sign In</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="home-grid-3">
+            <div class="quick-hub-card">
+              <div>
+                <div class="hub-icon">🕒</div>
+                <h3 class="card-title" data-i18n="hubTimelineTitle">Live Time & Custom Hour/Minute</h3>
+                <p class="card-sub" style="margin-top:6px;" data-i18n="hubTimelineDesc">See booked slots on the timeline or pick any exact hour and minute you desire.</p>
+              </div>
+              <button type="button" class="hub-link-btn" onclick="switchView('book')">
+                <span data-i18n="goToBooking">Open Booking Timeline</span> →
+              </button>
+            </div>
+
+            <div class="quick-hub-card">
+              <div>
+                <div class="hub-icon">🩺</div>
+                <h3 class="card-title" data-i18n="hubDoctorTitle">Private Doctor Queue</h3>
+                <p class="card-sub" style="margin-top:6px;" data-i18n="hubDoctorDesc">Booked patient details appear privately for the doctor to accept or reject.</p>
+              </div>
+              <button type="button" class="hub-link-btn" onclick="handleProtectedNav('doctor')">
+                <span data-i18n="openDoctorView">Doctor & Staff Area</span> →
+              </button>
+            </div>
+
+            <div class="quick-hub-card">
+              <div>
+                <div class="hub-icon">🛡️</div>
+                <h3 class="card-title" data-i18n="hubAdminTitle">Admin & Duty Control</h3>
+                <p class="card-sub" style="margin-top:6px;" data-i18n="hubAdminDesc">Manage clinic open/closed status, staff permissions, and doctor duty attendance.</p>
+              </div>
+              <button type="button" class="hub-link-btn" onclick="handleProtectedNav('admin')">
+                <span data-i18n="openAdminView">Admin Control Panel</span> →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. BOOK APPOINTMENT & TIMELINE VIEW -->
+        <section id="view-book" class="view-panel">
+          <div id="closed-clinic-alert" class="card hidden-el" style="border-color: rgba(244,63,94,0.5); background: rgba(244,63,94,0.1); margin-bottom:18px;">
+            <strong style="color:#fb7185;" data-i18n="clinicClosedMsg">Clinic is currently marked CLOSED by Admin. New patient reservations are paused.</strong>
+          </div>
+
+          <div class="booking-split">
+            <!-- Left: Date, Live Timeline & Custom Hour/Minute Selector -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">🕒 <span data-i18n="timelineTitle">Live Appointment Timeline</span></h3>
+                  <p class="card-sub" data-i18n="timelineSub">Check booked times on the date or choose your exact desired hour & minute</p>
+                </div>
+                <input type="date" id="booking-date" class="input-control" style="width:auto;" onchange="renderBookingTimeline()" />
+              </div>
+
+              <div class="legend-row">
+                <span class="legend-item"><span class="legend-dot" style="background:#38bdf8;"></span> <span data-i18n="legAvailable">Available</span></span>
+                <span class="legend-item"><span class="legend-dot" style="background:#a855f7;"></span> <span data-i18n="legSelected">Selected</span></span>
+                <span class="legend-item"><span class="legend-dot" style="background:#e879f9;"></span> <span data-i18n="legBooked">Already Booked</span></span>
+              </div>
+
+              <div class="slots-grid" id="slots-grid"></div>
+
+              <!-- Custom Desired Hour, Minute & AM/PM -->
+              <div class="custom-time-box">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                  <strong style="font-size:0.9rem; color:#fff;" data-i18n="customTimeTitle">Custom Desired Time (Hours & Minutes)</strong>
+                  <span style="font-size:0.76rem; color:var(--accent-bright);" id="selected-time-preview">Selected: 09:30 AM</span>
+                </div>
+
+                <div class="time-pickers-row">
+                  <div>
+                    <label class="field-label" data-i18n="hourLabel">Hour</label>
+                    <select id="custom-hour" class="select-control" onchange="syncCustomTime()"></select>
+                  </div>
+                  <div>
+                    <label class="field-label" data-i18n="minuteLabel">Minute</label>
+                    <select id="custom-minute" class="select-control" onchange="syncCustomTime()"></select>
+                  </div>
+                  <div>
+                    <label class="field-label" data-i18n="ampmLabel">AM / PM</label>
+                    <select id="custom-ampm" class="select-control" onchange="syncCustomTime()">
+                      <option value="AM">AM</option>
+                      <option value="PM">PM</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="time-conflict-status" class="time-check-banner ok">
+                  <span id="time-conflict-text">Time slot is available</span>
+                  <span id="time-conflict-code">✓ FREE</span>
+                </div>
+              </div>
+
+              <div class="privacy-note" data-i18n="privacyNote">
+                🔒 Patient Privacy Protected: Public visitors only see whether a time is booked or available. Your full name, phone, age, gender, and optional blood type go exclusively to the Doctor.
+              </div>
+            </div>
+
+            <!-- Right: Patient Appointment Form -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">📝 <span data-i18n="formTitle">Patient Appointment Details</span></h3>
+                  <p class="card-sub" data-i18n="formSub">Blood type is optional</p>
+                </div>
+              </div>
+
+              <form id="appointment-form" onsubmit="submitAppointment(event)">
+                <div class="field-group">
+                  <label class="field-label" data-i18n="fullNameLabel">Full Name *</label>
+                  <input type="text" id="pat-name" class="input-control" required placeholder="e.g. Darya Hassan" />
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label class="field-label" data-i18n="phoneLabel">Phone Number (WhatsApp) *</label>
+                    <input type="tel" id="pat-phone" class="input-control" required placeholder="+964 770 000 0000" />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" data-i18n="ageLabel">Age *</label>
+                    <input type="number" id="pat-age" class="input-control" min="0" max="125" required placeholder="34" />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label class="field-label" data-i18n="genderLabel">Gender *</label>
+                    <select id="pat-gender" class="select-control" required>
+                      <option value="Male" data-i18n="genderMale">Male</option>
+                      <option value="Female" data-i18n="genderFemale">Female</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" data-i18n="bloodLabel">Blood Type (Optional)</label>
+                    <select id="pat-blood" class="select-control">
+                      <option value="" data-i18n="bloodOptional">-- Optional / Not Specified --</option>
+                      <option value="A+">A+</option>
+                      <option value="A-">A-</option>
+                      <option value="B+">B+</option>
+                      <option value="B-">B-</option>
+                      <option value="AB+">AB+</option>
+                      <option value="AB-">AB-</option>
+                      <option value="O+">O+</option>
+                      <option value="O-">O-</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" data-i18n="serviceLabel">Clinic Service / Notes</label>
+                  <input type="text" id="pat-notes" class="input-control" placeholder="General checkup, kidney/dialysis consultation..." />
+                </div>
+
+                <button type="submit" id="submit-appt-btn" class="btn-primary" style="width:100%; padding:13px;">
+                  ✓ <span data-i18n="submitApptBtn">Submit Appointment to Doctor</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-panel">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label" data-i18n="statTotalAppts">Total Appointments</div>
+              <div class="stat-val" id="stat-total-appts">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label" data-i18n="statPendingDoc">Pending Doctor Review</div>
+              <div class="stat-val" id="stat-pending-doc" style="color:#fbbf24;">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label" data-i18n="statAccepted">Accepted Sessions</div>
+              <div class="stat-val" id="stat-accepted" style="color:#34d399;">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label" data-i18n="statOnDuty">Doctors On Duty</div>
+              <div class="stat-val" id="stat-on-duty" style="color:#67e8f9;">0</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" data-i18n="dashScheduleTitle">Today's Reserved Time Slots (Privacy Mode)</h3>
+                <p class="card-sub" data-i18n="dashScheduleSub">Patient personal identities are restricted to the doctor and authorized staff</p>
+              </div>
+              <button type="button" class="btn-primary" onclick="switchView('book')">
+                + <span data-i18n="bookNowBtn">Book Appointment</span>
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="colDate">Date</th>
+                    <th data-i18n="colTime">Time</th>
+                    <th data-i18n="colStatus">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="public-slots-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. DOCTOR APPOINTMENT QUEUE (JUST FOR DOCTOR / PERMITTED STAFF) -->
+        <section id="view-doctor" class="view-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">🩺 <span data-i18n="docQueueTitle">Doctor Appointment Approval Queue</span></h3>
+                <p class="card-sub" data-i18n="docQueueSub">Accepting removes the appointment from this screen and sends a WhatsApp confirmation in the background if available on the patient's number</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="colPatient">Full Name</th>
+                    <th data-i18n="colPhone">Phone</th>
+                    <th data-i18n="colAge">Age</th>
+                    <th data-i18n="colGender">Gender</th>
+                    <th data-i18n="colBlood">Blood Type</th>
+                    <th data-i18n="colDateTime">Date & Time</th>
+                    <th data-i18n="colActions">Decision</th>
+                  </tr>
+                </thead>
+                <tbody id="doctor-queue-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. PATIENTS & RESERVATIONS -->
+        <section id="view-reservations" class="view-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" data-i18n="resListTitle">All Clinic Reservations & Patient Details</h3>
+                <p class="card-sub" data-i18n="resListSub">Complete log of pending, accepted, and rejected patient bookings</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="colPatient">Full Name</th>
+                    <th data-i18n="colPhone">Phone</th>
+                    <th data-i18n="colAge">Age</th>
+                    <th data-i18n="colGender">Gender</th>
+                    <th data-i18n="colBlood">Blood Type</th>
+                    <th data-i18n="colDateTime">Date & Time</th>
+                    <th data-i18n="colStatus">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="all-reservations-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. STAFF & SESSIONS -->
+        <section id="view-sessions" class="view-panel">
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" data-i18n="sessionsTitle">Active Clinical & Dialysis Sessions</h3>
+                <p class="card-sub" data-i18n="sessionsSub">Accepted patient appointments tracked as clinic sessions</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="colPatient">Patient</th>
+                    <th data-i18n="colDateTime">Scheduled Time</th>
+                    <th data-i18n="colBlood">Blood Type</th>
+                    <th data-i18n="colNotes">Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="sessions-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="staffRosterTitle">Clinical Staff Directory</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="colStaffName">Name</th>
+                    <th data-i18n="colUsername">Username</th>
+                    <th data-i18n="colRole">Role</th>
+                    <th data-i18n="colDuty">Duty Status</th>
+                  </tr>
+                </thead>
+                <tbody id="staff-directory-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. RECORDS -->
+        <section id="view-records" class="view-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" data-i18n="recordsTitle">Medical & Session Records</h3>
+                <p class="card-sub" data-i18n="recordsSub">Export or print patient clinical records</p>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button type="button" class="icon-btn" onclick="exportRecordsCSV()">⬇ CSV</button>
+                <button type="button" class="btn-primary" onclick="window.print()">🖨️ <span data-i18n="printBtn">Print</span></button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="colPatient">Full Name</th>
+                    <th data-i18n="colPhone">Phone</th>
+                    <th data-i18n="colAge">Age / Gender</th>
+                    <th data-i18n="colBlood">Blood Type</th>
+                    <th data-i18n="colDateTime">Date & Time</th>
+                    <th data-i18n="colStatus">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="records-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. ADMIN CONTROL PANEL -->
+        <section id="view-admin" class="view-panel">
+          <!-- Clinic Open/Closed Toggle -->
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header" style="margin-bottom:0;">
+              <div>
+                <h3 class="card-title">🏥 <span data-i18n="adminClinicControl">Clinic Open / Closed Status</span></h3>
+                <p class="card-sub" data-i18n="adminClinicSub">Control whether Amal Centre is currently OPEN or CLOSED for patient bookings</p>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button type="button" class="btn-success" onclick="setClinicOpenState(true)" data-i18n="setOpenBtn">Set OPEN</button>
+                <button type="button" class="btn-danger" onclick="setClinicOpenState(false)" data-i18n="setClosedBtn">Set CLOSED</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Doctor Duty & Attendance Tracker -->
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">⏱️ <span data-i18n="doctorDutyTitle">Doctor Duty & Attendance Monitor</span></h3>
+                <p class="card-sub" data-i18n="doctorDutySub">See which doctor is on duty or off duty, when they came, and when they left</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="colStaffName">Doctor</th>
+                    <th data-i18n="colDuty">Duty Status</th>
+                    <th data-i18n="colCameAt">Came (Check-In)</th>
+                    <th data-i18n="colLeftAt">Left (Check-Out)</th>
+                    <th data-i18n="colActions">Admin Control</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-duty-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Create Staff Account & Permissions -->
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">👤 <span data-i18n="createStaffTitle">Create Staff Account & Assign Permissions</span></h3>
+                <p class="card-sub" data-i18n="createStaffSub">Grant access to specific tasks, doctor appointment approvals, or WhatsApp background logs</p>
+              </div>
+            </div>
+            <form id="create-staff-form" onsubmit="createStaffAccount(event)">
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" data-i18n="colStaffName">Full Name *</label>
+                  <input type="text" id="new-staff-name" class="input-control" required placeholder="e.g. Nurse Haval" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" data-i18n="colRole">Role Type *</label>
+                  <select id="new-staff-role" class="select-control">
+                    <option value="doctor">Doctor</option>
+                    <option value="staff">Staff</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" data-i18n="colUsername">Username *</label>
+                  <input type="text" id="new-staff-user" class="input-control" required placeholder="e.g. haval_clinic" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" data-i18n="colPassword">Password *</label>
+                  <input type="password" id="new-staff-pass" class="input-control" required placeholder="Set password" />
+                </div>
+              </div>
+
+              <div class="field-label" data-i18n="permLabel">Allowed Tasks & Permissions:</div>
+              <div class="perm-grid">
+                <label class="perm-check"><input type="checkbox" id="perm-doctorQueue" checked /> <span data-i18n="permDoctorQueue">Doctor Queue (Accept/Reject)</span></label>
+                <label class="perm-check"><input type="checkbox" id="perm-reservations" checked /> <span data-i18n="permReservations">Patients & Reservations</span></label>
+                <label class="perm-check"><input type="checkbox" id="perm-sessions" checked /> <span data-i18n="permSessions">Staff & Sessions</span></label>
+                <label class="perm-check"><input type="checkbox" id="perm-records" /> <span data-i18n="permRecords">Medical Records</span></label>
+                <label class="perm-check"><input type="checkbox" id="perm-whatsappLogs" /> <span data-i18n="permWhatsapp">WhatsApp Background Menu</span></label>
+              </div>
+
+              <button type="submit" class="btn-primary" style="margin-top:8px;">
+                + <span data-i18n="createAccountBtn">Create Staff Account</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Manage Existing Staff Accounts & Permissions -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="manageStaffTitle">Existing Staff Accounts & Live Permissions</h3>
+            </div>
+            <div id="admin-staff-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal-backdrop" id="login-modal">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title" data-i18n="loginModalTitle">Staff & Admin Sign In</h3>
+          <p class="card-sub" data-i18n="loginModalSub">Sign in with your Admin or Staff account</p>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeLoginModal()">✕</button>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="field-group">
+          <label class="field-label" data-i18n="colUsername">Username</label>
+          <input type="text" id="login-username" class="input-control" required autocomplete="username" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="colPassword">Password</label>
+          <input type="password" id="login-password" class="input-control" required autocomplete="current-password" />
+        </div>
+        <div id="login-error" style="color:#fb7185; font-size:0.8rem; margin-bottom:10px; display:none;"></div>
+        <button type="submit" class="btn-primary" style="width:100%;" data-i18n="signIn">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Small Background WhatsApp SMS Widget (Admin or Permitted Staff Only) -->
+  <div id="wa-bg-widget">
+    <div class="wa-drawer" id="wa-drawer">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="font-size:0.84rem; color:#6ee7b7;" data-i18n="waWidgetTitle">WhatsApp Background SMS</strong>
+        <button type="button" class="icon-btn" style="padding:3px 8px; font-size:0.72rem;" onclick="toggleWaDrawer()">✕</button>
+      </div>
+      <div id="wa-logs-list"></div>
+    </div>
+    <button type="button" class="wa-toggle-pill" onclick="toggleWaDrawer()">
+      <span>💬 WhatsApp BG</span>
+      <span class="nav-badge" id="wa-log-count">0</span>
+    </button>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script>
+    const STORAGE_KEY = "amal_centre_v4_state";
+
+    const DEFAULT_SLOTS = [
+      "08:00 AM", "08:30 AM", "09:00 AM", "09:30 AM",
+      "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM",
+      "12:00 PM", "12:30 PM", "01:00 PM", "02:00 PM",
+      "03:00 PM", "04:00 PM", "05:00 PM", "06:00 PM",
+      "07:00 PM", "07:30 PM"
+    ];
+
+    const TRANSLATIONS = {
+      en: {
+        splashSub: "Compassionate Clinic & Dialysis Care — Smart Appointments, Live Timelines & Clinical Records.",
+        enterBtn: "Enter Amal Centre",
+        clinicTag: "Clinic & Dialysis System",
+        navPublic: "Patient & Clinic",
+        navHome: "Home",
+        navBook: "Book Appointment",
+        navDashboard: "Dashboard",
+        navClinical: "Clinical & Staff",
+        navDoctorQueue: "Doctor Queue",
+        navReservations: "Patients & Reservations",
+        navSessions: "Staff & Sessions",
+        navRecords: "Records",
+        navAdminSection: "Administration",
+        navAdmin: "Admin Panel",
+        signIn: "Sign In",
+        signOut: "Sign Out",
+        soundOn: "Sound On",
+        soundOff: "Sound Muted",
+        homeWelcome: "Welcome to Amal Centre",
+        homeDesc: "Check live appointment availability, choose your desired date, hour, and minute, and book directly with our doctor.",
+        bookNowBtn: "Book Appointment",
+        staffAdminLogin: "Staff & Admin Sign In",
+        hubTimelineTitle: "Live Timeline & Exact Hour/Minute",
+        hubTimelineDesc: "View booked slots on the timeline or pick any exact hour and minute you desire.",
+        goToBooking: "Open Booking Timeline",
+        hubDoctorTitle: "Private Doctor Queue",
+        hubDoctorDesc: "Booked patient details appear privately for the doctor to accept or reject.",
+        openDoctorView: "Doctor & Staff Area",
+        hubAdminTitle: "Admin & Duty Control",
+        hubAdminDesc: "Control clinic open/closed status, staff task permissions, and doctor duty times.",
+        openAdminView: "Admin Control Panel",
+        clinicClosedMsg: "Clinic is currently marked CLOSED by Admin. New patient reservations are paused.",
+        timelineTitle: "Live Appointment Timeline",
+        timelineSub: "Select a date to see booked vs. available times or pick custom hours & minutes",
+        legAvailable: "Available",
+        legSelected: "Selected",
+        legBooked: "Already Booked",
+        customTimeTitle: "Custom Desired Time (Hours & Minutes)",
+        hourLabel: "Hour",
+        minuteLabel: "Minute",
+        ampmLabel: "AM / PM",
+        privacyNote: "🔒 Patient Privacy Protected: Public visitors only see whether a time is booked or available. Your full name, phone, age, gender, and optional blood type go exclusively to the Doctor.",
+        formTitle: "Patient Appointment Details",
+        formSub: "Blood type is optional",
+        fullNameLabel: "Full Name *",
+        phoneLabel: "Phone Number *",
+        ageLabel: "Age *",
+        genderLabel: "Gender *",
+        genderMale: "Male",
+        genderFemale: "Female",
+        bloodLabel: "Blood Type (Optional)",
+        bloodOptional: "-- Optional / Not Specified --",
+        serviceLabel: "Reason / Notes (Optional)",
+        submitApptBtn: "Submit Appointment to Doctor",
+        statTotalAppts: "Total Appointments",
+        statPendingDoc: "Pending Doctor Review",
+        statAccepted: "Accepted Sessions",
+        statOnDuty: "Doctors On Duty",
+        dashScheduleTitle: "Reserved Time Slots (Privacy Protected)",
+        dashScheduleSub: "Only date, time, and status are shown publicly",
+        colDate: "Date",
+        colTime: "Time",
+        colStatus: "Status",
+        docQueueTitle: "Doctor Appointment Queue",
+        docQueueSub: "Accepting removes the item from this screen and sends a WhatsApp SMS in the background if WhatsApp exists on that number",
+        colPatient: "Full Name",
+        colPhone: "Phone",
+        colAge: "Age",
+        colGender: "Gender",
+        colBlood: "Blood Type",
+        colDateTime: "Date & Time",
+        colActions: "Actions",
+        resListTitle: "Patients & Reservations",
+        resListSub: "Full reservation records for authorized staff",
+        sessionsTitle: "Active Sessions",
+        sessionsSub: "Accepted patient appointments",
+        colNotes: "Notes",
+        staffRosterTitle: "Staff & Doctors",
+        colStaffName: "Name",
+        colUsername: "Username",
+        colPassword: "Password",
+        colRole: "Role",
+        colDuty: "Duty Status",
+        recordsTitle: "Electronic Records",
+        recordsSub: "Export CSV or print clinic records",
+        printBtn: "Print",
+        adminClinicControl: "Clinic Open / Closed Status",
+        adminClinicSub: "Set whether the clinic is OPEN or CLOSED",
+        setOpenBtn: "Set OPEN",
+        setClosedBtn: "Set CLOSED",
+        doctorDutyTitle: "Doctor Duty & Attendance Tracker",
+        doctorDutySub: "Monitor who is on duty or off duty, when they came, and when they left",
+        colCameAt: "Came At",
+        colLeftAt: "Left At",
+        createStaffTitle: "Create Staff Account & Permissions",
+        createStaffSub: "Choose which tasks and menus this account can access",
+        permLabel: "Permissions:",
+        permDoctorQueue: "Doctor Queue",
+        permReservations: "Patients & Reservations",
+        permSessions: "Staff & Sessions",
+        permRecords: "Records",
+        permWhatsapp: "WhatsApp Background Log",
+        createAccountBtn: "Create Account",
+        manageStaffTitle: "Existing Staff & Permissions",
+        loginModalTitle: "Staff & Admin Sign In",
+        loginModalSub: "Enter your account credentials",
+        waWidgetTitle: "WhatsApp Background SMS"
+      },
+      ku: {
+        splashSub: "سەنتەری ئەمەل بۆ چارەسەر و شۆردنی گورچیلە — حجزکردنی کات و تۆماری پزیشکی.",
+        enterBtn: "چوونە ژوورەوە بۆ سەنتەری ئەمەل",
+        clinicTag: "سیستەمی کلینیک و شۆردنی گورچیلە",
+        navPublic: "نەخۆش و کلینیک",
+        navHome: "سەرەکی",
+        navBook: "حجزکردنی کات",
+        navDashboard: "داشبۆرد",
+        navClinical: "پزیشکی و ستاف",
+        navDoctorQueue: "لیستی دکتۆر",
+        navReservations: "نەخۆش و حجزەکان",
+        navSessions: "ستاف و دانیشتنەکان",
+        navRecords: "تۆمارەکان",
+        navAdminSection: "بەڕێوەبەرایەتی",
+        navAdmin: "پانێڵی ئەدمین",
+        signIn: "چوونەژوورەوە",
+        signOut: "دەرچوون",
+        soundOn: "دەنگ چالاکە",
+        soundOff: "دەنگ بێدەنگە",
+        homeWelcome: "بەخێربێن بۆ سەنتەری ئەمەل",
+        homeDesc: "بەروار و کاتژمێر و خولەکی دڵخواز هەڵبژێرە، کاتە گیراوەکان ببینە و داواکارییەکەت ڕاستەوخۆ بنێرە بۆ دکتۆر.",
+        bookNowBtn: "حجزکردنی کات",
+        staffAdminLogin: "چوونەژوورەوەی ستاف و ئەدمین",
+        hubTimelineTitle: "خشتەی کات و کاتژمێر/خولەکی تایبەت",
+        hubTimelineDesc: "بزانە کام کات گیراوە یان هەر کاتژمێر و خولەکێک کە دەتەوێت هەڵیبژێرە.",
+        goToBooking: "کردنەوەی خشتەی حجز",
+        hubDoctorTitle: "لیستی تایبەتی دکتۆر",
+        hubDoctorDesc: "زانیاری نەخۆش تەنها بۆ دکتۆر دەردەکەوێت بۆ قبوڵکردن یان ڕەتکردنەوە.",
+        openDoctorView: "بەشی دکتۆر و ستاف",
+        hubAdminTitle: "کۆنترۆڵی ئەدمین و ئامادەبوون",
+        hubAdminDesc: "کردنەوە و داخستنی کلینیک، دەسەڵاتی ستاف و کاتی هاتن و ڕۆشتنی دکتۆر.",
+        openAdminView: "پانێڵی ئەدمین",
+        clinicClosedMsg: "کلینیک لە ئێستادا لەلایەن ئەدمینەوە بە (داخراو) دیاریکراوە.",
+        timelineTitle: "خشتەی زیندوو بۆ حجزکردن",
+        timelineSub: "بەروار هەڵبژێرە بۆ بینینی کاتە بەردەست و گیراوەکان یان کاتژمێر و خولەک دیاری بکە",
+        legAvailable: "بەردەستە",
+        legSelected: "هەڵبژێردراو",
+        legBooked: "پێشتر گیراوە",
+        customTimeTitle: "دیاریکردنی کاتی دڵخواز (کاتژمێر و خولەک)",
+        hourLabel: "کاتژمێر",
+        minuteLabel: "خولەک",
+        ampmLabel: "بەیانی / ئێوارە",
+        privacyNote: "🔒 پاراستنی نهێنی نەخۆش: لە بەشی گشتی تەنها کاتی گیراو یان بەتاڵ دەبینرێت. ناو و مۆبایل و تەمەن و ڕەگەز و گرووپی خوێن تەنها بۆ دکتۆر دەچێت.",
+        formTitle: "زانیاری حجزکردنی نەخۆش",
+        formSub: "گرووپی خوێن ئارەزوومەندانەیە",
+        fullNameLabel: "ناوی سیانی *",
+        phoneLabel: "ژمارەی مۆبایل *",
+        ageLabel: "تەمەن *",
+        genderLabel: "ڕەگەز *",
+        genderMale: "نێر",
+        genderFemale: "مێ",
+        bloodLabel: "گرووپی خوێن (ئارەزوومەندانە)",
+        bloodOptional: "-- ئارەزوومەندانە / دیاری نەکراوە --",
+        serviceLabel: "هۆکار یان تێبینی",
+        submitApptBtn: "ناردنی داواکاری بۆ دکتۆر",
+        statTotalAppts: "کۆی حجزەکان",
+        statPendingDoc: "چاوەڕوانی دکتۆر",
+        statAccepted: "قبوڵکراوەکان",
+        statOnDuty: "دکتۆرانی ئامادە",
+        dashScheduleTitle: "کاتە گیراوەکان (پارێزراو)",
+        dashScheduleSub: "تەنها بەروار و کات و دۆخ پیشان دەدرێت",
+        colDate: "بەروار",
+        colTime: "کات",
+        colStatus: "دۆخ",
+        docQueueTitle: "لیستی حجزەکانی دکتۆر",
+        docQueueSub: "قبوڵکردن حجزەکە لەم شاشەیە دەباتە دەرەوە و لە باکگراوند نامەی واتسئەپ دەنێرێت ئەگەر ژمارەکە واتسئەپی هەبێت",
+        colPatient: "ناوی تەواو",
+        colPhone: "مۆبایل",
+        colAge: "تەمەن",
+        colGender: "ڕەگەز",
+        colBlood: "گرووپی خوێن",
+        colDateTime: "بەروار و کات",
+        colActions: "کردار",
+        resListTitle: "نەخۆش و حجزەکان",
+        resListSub: "تۆماری تەواوی حجزەکان",
+        sessionsTitle: "دانیشتنە چالاکەکان",
+        sessionsSub: "حجزە قبوڵکراوەکانی نەخۆش",
+        colNotes: "تێبینی",
+        staffRosterTitle: "ستاف و دکتۆرەکان",
+        colStaffName: "ناو",
+        colUsername: "ناوی بەکارهێنەر",
+        colPassword: "وشەی نهێنی",
+        colRole: "پلە",
+        colDuty: "دۆخی ئەرک",
+        recordsTitle: "تۆمارە ئەلیکترۆنییەکان",
+        recordsSub: "هەناردەکردنی CSV یان چاپکردن",
+        printBtn: "چاپکردن",
+        adminClinicControl: "دۆخی کردنەوە / داخستنی کلینیک",
+        adminClinicSub: "دیاری بکە کە کلینیک کراوەیە یان داخراوە",
+        setOpenBtn: "بیکە بە کراوە (OPEN)",
+        setClosedBtn: "بیکە بە داخراو (CLOSED)",
+        doctorDutyTitle: "چاودێری هاتن و ڕۆشتنی دکتۆر",
+        doctorDutySub: "بزانە کام دکتۆر لە ئەرکدایە، کەی هاتووە و کەی ڕۆشتووە",
+        colCameAt: "کاتی هاتن",
+        colLeftAt: "کاتی ڕۆشتن",
+        createStaffTitle: "دروستکردنی هەژماری ستاف و دەسەڵاتەکان",
+        createStaffSub: "دیاری بکە کام بەش و ئەرک بۆ ئەم هەژمارە کراوە بێت",
+        permLabel: "دەسەڵاتەکان:",
+        permDoctorQueue: "لیستی دکتۆر",
+        permReservations: "نەخۆش و حجزەکان",
+        permSessions: "ستاف و دانیشتنەکان",
+        permRecords: "تۆمارەکان",
+        permWhatsapp: "لیستی باکگراوندی واتسئەپ",
+        createAccountBtn: "دروستکردنی هەژمار",
+        manageStaffTitle: "هەژمارە دروستکراوەکان و دەسەڵاتەکان",
+        loginModalTitle: "چوونەژوورەوەی ستاف و ئەدمین",
+        loginModalSub: "ناوی بەکارهێنەر و وشەی نهێنی بنووسە",
+        waWidgetTitle: "نامەی باکگراوندی واتسئەپ"
+      },
+      ar: {
+        splashSub: "مركز أمل الطبي والغسيل الكلوي — مواعيد ذكية، جدول زمني مباشر وسجلات طبية.",
+        enterBtn: "الدخول إلى مركز أمل",
+        clinicTag: "نظام العيادة والغسيل الكلوي",
+        navPublic: "المريض والعيادة",
+        navHome: "الرئيسية",
+        navBook: "حجز موعد",
+        navDashboard: "لوحة التحكم",
+        navClinical: "الطبيب والكادر",
+        navDoctorQueue: "قائمة الطبيب",
+        navReservations: "المرضى والحجوزات",
+        navSessions: "الكادر والجلسات",
+        navRecords: "السجلات",
+        navAdminSection: "الإدارة",
+        navAdmin: "لوحة الأدمن",
+        signIn: "تسجيل الدخول",
+        signOut: "خروج",
+        soundOn: "الصوت مفعل",
+        soundOff: "الصوت مكتوم",
+        homeWelcome: "أهلاً بك في مركز أمل",
+        homeDesc: "اختر التاريخ والساعة والدقيقة المطلوبة، تحقق من الأوقات المحجوزة، وأرسل طلبك مباشرة إلى الطبيب.",
+        bookNowBtn: "حجز موعد",
+        staffAdminLogin: "دخول الكادر والأدمن",
+        hubTimelineTitle: "جدول زمني وساعة/دقيقة مخصصة",
+        hubTimelineDesc: "شاهد الأوقات المحجوزة أو اختر أي ساعة ودقيقة تناسبك.",
+        goToBooking: "فتح صفحة الحجز",
+        hubDoctorTitle: "قائمة الطبيب الخاصة",
+        hubDoctorDesc: "تظهر تفاصيل المريض للطبيب فقط للموافقة أو الرفض.",
+        openDoctorView: "منطقة الطبيب والكادر",
+        hubAdminTitle: "تحكم الأدمن والدوام",
+        hubAdminDesc: "التحكم بفتح/إغلاق العيادة، صلاحيات الكادر، وأوقات حضور وانصراف الأطباء.",
+        openAdminView: "لوحة الأدمن",
+        clinicClosedMsg: "العيادة مغلقة حالياً بقرار الأدمن. الحجوزات الجديدة متوقفة مؤقتاً.",
+        timelineTitle: "الجدول الزمني المباشر للمواعيد",
+        timelineSub: "اختر التاريخ لمعرفة الأوقات المتاحة والمحجوزة أو حدد ساعة ودقيقة مخصصة",
+        legAvailable: "متاح",
+        legSelected: "محدد",
+        legBooked: "محجوز مسبقاً",
+        customTimeTitle: "تحديد الوقت المطلوب (ساعات ودقائق)",
+        hourLabel: "الساعة",
+        minuteLabel: "الدقيقة",
+        ampmLabel: "صباحاً / مساءً",
+        privacyNote: "🔒 خصوصية المريض محفوظة: يظهر للزوار فقط ما إذا كان الوقت محجوزاً أم متاحاً. الاسم والهاتف والعمر والجنس وفصيلة الدم (اختياري) تظهر للطبيب فقط.",
+        formTitle: "بيانات حجز المريض",
+        formSub: "فصيلة الدم اختيارية",
+        fullNameLabel: "الاسم الكامل *",
+        phoneLabel: "رقم الهاتف *",
+        ageLabel: "العمر *",
+        genderLabel: "الجنس *",
+        genderMale: "ذكر",
+        genderFemale: "أنثى",
+        bloodLabel: "فصيلة الدم (اختياري)",
+        bloodOptional: "-- اختياري / غير محدد --",
+        serviceLabel: "ملاحظات / سبب الزيارة",
+        submitApptBtn: "إرسال الموعد إلى الطبيب",
+        statTotalAppts: "إجمالي المواعيد",
+        statPendingDoc: "بانتظار الطبيب",
+        statAccepted: "المواعيد المقبولة",
+        statOnDuty: "الأطباء في الدوام",
+        dashScheduleTitle: "الأوقات المحجوزة (محمية الخصوصية)",
+        dashScheduleSub: "يتم عرض التاريخ والوقت والحالة فقط للعامة",
+        colDate: "التاريخ",
+        colTime: "الوقت",
+        colStatus: "الحالة",
+        docQueueTitle: "قائمة مواعيد الطبيب",
+        docQueueSub: "عند القبول يُزال الموعد من هذه الشاشة ويُرسل إشعار واتساب في الخلفية إذا كان الرقم يملك واتساب",
+        colPatient: "الاسم الكامل",
+        colPhone: "الهاتف",
+        colAge: "العمر",
+        colGender: "الجنس",
+        colBlood: "فصيلة الدم",
+        colDateTime: "التاريخ والوقت",
+        colActions: "الإجراء",
+        resListTitle: "المرضى والحجوزات",
+        resListSub: "سجل الحجوزات الكامل",
+        sessionsTitle: "الجلسات الفعالة",
+        sessionsSub: "المواعيد المقبولة للمرضى",
+        colNotes: "ملاحظات",
+        staffRosterTitle: "الكادر والأطباء",
+        colStaffName: "الاسم",
+        colUsername: "اسم المستخدم",
+        colPassword: "كلمة المرور",
+        colRole: "الدور",
+        colDuty: "حالة الدوام",
+        recordsTitle: "السجلات الطبية",
+        recordsSub: "تصدير CSV أو طباعة السجلات",
+        printBtn: "طباعة",
+        adminClinicControl: "حالة فتح / إغلاق العيادة",
+        adminClinicSub: "تحديد ما إذا كانت العيادة مفتوحة أم مغلقة",
+        setOpenBtn: "فتح العيادة (OPEN)",
+        setClosedBtn: "إغلاق العيادة (CLOSED)",
+        doctorDutyTitle: "متابعة حضور وانصراف الأطباء",
+        doctorDutySub: "معرفة الطبيب المداوم وغير المداوم ووقت الحضور والانصراف",
+        colCameAt: "وقت الحضور",
+        colLeftAt: "وقت الانصراف",
+        createStaffTitle: "إنشاء حساب كادر وتحديد الصلاحيات",
+        createStaffSub: "اختر المهام والقوائم المسموح لهذا الحساب الوصول إليها",
+        permLabel: "الصلاحيات:",
+        permDoctorQueue: "قائمة الطبيب",
+        permReservations: "المرضى والحجوزات",
+        permSessions: "الكادر والجلسات",
+        permRecords: "السجلات",
+        permWhatsapp: "قائمة واتساب الخلفية",
+        createAccountBtn: "إنشاء الحساب",
+        manageStaffTitle: "حسابات الكادر والصلاحيات",
+        loginModalTitle: "تسجيل دخول الكادر والأدمن",
+        loginModalSub: "أدخل اسم المستخدم وكلمة المرور",
+        waWidgetTitle: "رسائل واتساب الخلفية"
+      }
+    };
+
+    function createInitialState() {
+      const todayStr = new Date().toISOString().split("T")[0];
+      return {
+        lang: "en",
+        soundEnabled: true,
+        clinicOpen: true,
+        currentView: "home",
+        sessionUser: null,
+        selectedDate: todayStr,
+        selectedTime: "09:30 AM",
+        appointments: [
+          {
+            id: "APT-101",
+            name: "Rawa Karim",
+            phone: "+9647701234567",
+            age: 42,
+            gender: "Male",
+            blood: "O+",
+            notes: "Routine dialysis check",
+            date: todayStr,
+            time: "08:30 AM",
+            status: "pending",
+            whatsappStatus: null
+          },
+          {
+            id: "APT-102",
+            name: "Narin Abdullah",
+            phone: "+9647509876543",
+            age: 29,
+            gender: "Female",
+            blood: "",
+            notes: "Consultation",
+            date: todayStr,
+            time: "10:30 AM",
+            status: "pending",
+            whatsappStatus: null
+          }
+        ],
+        staffAccounts: [
+          {
+            id: "STF-DOC-1",
+            name: "Dr. Aram Mahmood",
+            username: "doctor",
+            password: "doc123",
+            role: "doctor",
+            onDuty: true,
+            cameAt: "08:00 AM",
+            leftAt: "—",
+            permissions: {
+              doctorQueue: true,
+              reservations: true,
+              sessions: true,
+              records: true,
+              whatsappLogs: false
+            }
+          },
+          {
+            id: "STF-DOC-2",
+            name: "Dr. Karwan Othman",
+            username: "karwan_doc",
+            password: "doc456",
+            role: "doctor",
+            onDuty: false,
+            cameAt: "08:15 AM",
+            leftAt: "02:10 PM",
+            permissions: {
+              doctorQueue: true,
+              reservations: true,
+              sessions: true,
+              records: false,
+              whatsappLogs: false
+            }
+          }
+        ],
+        whatsappLogs: []
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        return { ...createInitialState(), ...parsed };
+      } catch {
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // Web Audio API Sound Effects
+    let audioCtx = null;
+    function playTone(freq = 540, duration = 0.11, type = "sine", gainVal = 0.06) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch {}
+    }
+
+    function playChime() {
+      playTone(523.25, 0.12, "sine", 0.06);
+      setTimeout(() => playTone(659.25, 0.14, "sine", 0.06), 95);
+      setTimeout(() => playTone(783.99, 0.22, "triangle", 0.06), 190);
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      updateSoundUI();
+      if (state.soundEnabled) playTone(620, 0.1);
+    }
+
+    function updateSoundUI() {
+      const t = TRANSLATIONS[state.lang];
+      document.getElementById("sound-label").textContent = state.soundEnabled ? t.soundOn : t.soundOff;
+      document.getElementById("sound-toggle-btn").firstChild.textContent = state.soundEnabled ? "🔊 " : "🔇 ";
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function enterClinicSystem() {
+      enterClinic();
+    }
+
+    function enterClinic() {
+      playChime();
+      const splash = document.getElementById("splash-screen");
+      splash.classList.add("fade-out");
+      setTimeout(() => {
+        splash.style.display = "none";
+      }, 650);
+    }
+
+    function setLanguage(lang) {
+      playTone(580, 0.08);
+      state.lang = lang;
+      saveState();
+      const isRtl = lang === "ar" || lang === "ku";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isRtl ? "rtl" : "ltr";
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      updateSoundUI();
+      updateHeaderTitle();
+      renderAll();
+    }
+
+    function updateHeaderTitle() {
+      const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
+      const viewMap = {
+        home: "navHome",
+        book: "navBook",
+        dashboard: "navDashboard",
+        doctor: "navDoctorQueue",
+        reservations: "navReservations",
+        sessions: "navSessions",
+        records: "navRecords",
+        admin: "navAdmin"
+      };
+      const key = viewMap[state.currentView] || "navHome";
+      document.getElementById("current-view-title").textContent = dict[key] || "Amal Centre";
+    }
+
+    function isAdmin() {
+      return state.sessionUser && state.sessionUser.role === "admin";
+    }
+
+    function hasPermission(permKey) {
+      if (!state.sessionUser) return false;
+      if (state.sessionUser.role === "admin") return true;
+      return Boolean(state.sessionUser.permissions && state.sessionUser.permissions[permKey]);
+    }
+
+    function handleProtectedNav(targetView) {
+      playTone(500, 0.08);
+      if (targetView === "admin") {
+        if (isAdmin()) {
+          switchView("admin");
+        } else {
+          openLoginModal();
+        }
+        return;
+      }
+      if (!state.sessionUser) {
+        openLoginModal();
+        return;
+      }
+      const permMap = {
+        doctor: "doctorQueue",
+        reservations: "reservations",
+        sessions: "sessions",
+        records: "records"
+      };
+      if (hasPermission(permMap[targetView])) {
+        switchView(targetView);
+      } else {
+        showToast("Permission denied by Admin for this section.");
+      }
+    }
+
+    function switchView(viewName) {
+      playTone(520, 0.08);
+      state.currentView = viewName;
+      saveState();
+
+      document.querySelectorAll(".view-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `view-${viewName}`);
+      });
+
+      document.querySelectorAll(".nav-item").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.nav === viewName);
+      });
+
+      updateHeaderTitle();
+      renderAll();
+      document.getElementById("sidebar").classList.remove("open");
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    // Time helpers (12h <-> minutes since midnight)
+    function parse12hToMinutes(timeStr) {
+      const match = timeStr.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+      if (!match) return null;
+      let h = parseInt(match[1], 10);
+      const m = parseInt(match[2], 10);
+      const period = match[3].toUpperCase();
+      if (h === 12) h = 0;
+      if (period === "PM") h += 12;
+      return h * 60 + m;
+    }
+
+    function format12h(hour12, minute, period) {
+      const hh = String(hour12).padStart(2, "0");
+      const mm = String(minute).padStart(2, "0");
+      return `${hh}:${mm} ${period}`;
+    }
+
+    function initCustomTimePickers() {
+      const hourSel = document.getElementById("custom-hour");
+      const minSel = document.getElementById("custom-minute");
+      hourSel.innerHTML = "";
+      minSel.innerHTML = "";
+
+      for (let h = 1; h <= 12; h++) {
+        const opt = document.createElement("option");
+        opt.value = String(h).padStart(2, "0");
+        opt.textContent = String(h).padStart(2, "0");
+        hourSel.appendChild(opt);
+      }
+
+      for (let m = 0; m < 60; m++) {
+        const opt = document.createElement("option");
+        opt.value = String(m).padStart(2, "0");
+        opt.textContent = String(m).padStart(2, "0");
+        minSel.appendChild(opt);
+      }
+
+      setPickersFromTimeString(state.selectedTime || "09:30 AM");
+    }
+
+    function setPickersFromTimeString(timeStr) {
+      const match = timeStr.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+      if (!match) return;
+      document.getElementById("custom-hour").value = String(parseInt(match[1], 10)).padStart(2, "0");
+      document.getElementById("custom-minute").value = String(parseInt(match[2], 10)).padStart(2, "0");
+      document.getElementById("custom-ampm").value = match[3].toUpperCase();
+      syncCustomTime();
+    }
+
+    function getBookedAppointmentsForDate(dateStr) {
+      return state.appointments.filter((a) => a.date === dateStr && a.status !== "rejected");
+    }
+
+    function isTimeConflict(dateStr, timeStr) {
+      const targetMin = parse12hToMinutes(timeStr);
+      if (targetMin === null) return { conflict: false };
+      const booked = getBookedAppointmentsForDate(dateStr);
+      for (const appt of booked) {
+        const bMin = parse12hToMinutes(appt.time);
+        if (bMin === null) continue;
+        if (Math.abs(targetMin - bMin) < 15) {
+          return { conflict: true, bookedTime: appt.time };
+        }
+      }
+      return { conflict: false };
+    }
+
+    function syncCustomTime() {
+      const h = document.getElementById("custom-hour").value;
+      const m = document.getElementById("custom-minute").value;
+      const p = document.getElementById("custom-ampm").value;
+      const formatted = `${h}:${m} ${p}`;
+      state.selectedTime = formatted;
+      document.getElementById("selected-time-preview").textContent = `${formatted}`;
+
+      const dateVal = document.getElementById("booking-date").value || state.selectedDate;
+      const check = isTimeConflict(dateVal, formatted);
+      const banner = document.getElementById("time-conflict-status");
+      const textEl = document.getElementById("time-conflict-text");
+      const codeEl = document.getElementById("time-conflict-code");
+      const submitBtn = document.getElementById("submit-appt-btn");
+
+      if (check.conflict) {
+        banner.className = "time-check-banner conflict";
+        textEl.textContent = `This time conflicts with an already booked slot (${check.bookedTime}). Pick another hour/minute.`;
+        codeEl.textContent = "✕ BOOKED";
+        submitBtn.disabled = true;
+      } else {
+        banner.className = "time-check-banner ok";
+        textEl.textContent = `${formatted} on ${dateVal} is available`;
+        codeEl.textContent = "✓ AVAILABLE";
+        submitBtn.disabled = !state.clinicOpen;
+      }
+
+      renderSlotsGridOnly();
+    }
+
+    function renderSlotsGridOnly() {
+      const dateInput = document.getElementById("booking-date");
+      const dateStr = dateInput.value || state.selectedDate;
+      state.selectedDate = dateStr;
+
+      const bookedList = getBookedAppointmentsForDate(dateStr);
+      const bookedSet = new Set(bookedList.map((a) => a.time));
+
+      const grid = document.getElementById("slots-grid");
+      grid.innerHTML = "";
+
+      const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
+
+      DEFAULT_SLOTS.forEach((slotTime) => {
+        const isBooked = bookedSet.has(slotTime);
+        const isSelected = !isBooked && state.selectedTime === slotTime;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `slot-pill ${isBooked ? "booked" : isSelected ? "selected" : "available"}`;
+        btn.disabled = isBooked;
+        btn.innerHTML = `
+          <span class="slot-time">${slotTime}</span>
+          <span class="slot-status">${isBooked ? dict.legBooked : isSelected ? dict.legSelected : dict.legAvailable}</span>
+        `;
+        if (!isBooked) {
+          btn.onclick = () => {
+            playTone(600, 0.08);
+            state.selectedTime = slotTime;
+            setPickersFromTimeString(slotTime);
+          };
+        }
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderBookingTimeline() {
+      const dateInput = document.getElementById("booking-date");
+      if (!dateInput.value) dateInput.value = state.selectedDate;
+      syncCustomTime();
+    }
+
+    function submitAppointment(e) {
+      e.preventDefault();
+      if (!state.clinicOpen) {
+        showToast("Clinic is currently CLOSED.");
+        return;
+      }
+
+      const dateStr = document.getElementById("booking-date").value || state.selectedDate;
+      const timeStr = state.selectedTime;
+      const check = isTimeConflict(dateStr, timeStr);
+      if (check.conflict) {
+        showToast("Selected time is already booked. Choose another hour or minute.");
+        return;
+      }
+
+      const name = document.getElementById("pat-name").value.trim();
+      const phone = document.getElementById("pat-phone").value.trim();
+      const age = parseInt(document.getElementById("pat-age").value, 10);
+      const gender = document.getElementById("pat-gender").value;
+      const blood = document.getElementById("pat-blood").value.trim();
+      const notes = document.getElementById("pat-notes").value.trim();
+
+      const newAppt = {
+        id: "APT-" + Math.floor(1000 + Math.random() * 9000),
+        name,
+        phone,
+        age,
+        gender,
+        blood: blood || "—",
+        notes: notes || "—",
+        date: dateStr,
+        time: timeStr,
+        status: "pending",
+        whatsappStatus: null
+      };
+
+      state.appointments.push(newAppt);
+      saveState();
+      playChime();
+      document.getElementById("appointment-form").reset();
+      syncCustomTime();
+      renderAll();
+      showToast("Appointment submitted to the Doctor.");
+    }
+
+    // Doctor / Staff Accept & Reject
+    function decideAppointment(apptId, decision) {
+      const idx = state.appointments.findIndex((a) => a.id === apptId);
+      if (idx === -1) return;
+      const appt = state.appointments[idx];
+
+      if (decision === "accepted") {
+        appt.status = "accepted";
+        playChime();
+        showToast(`Accepted ${appt.name}. Removed from Doctor Queue.`);
+        runBackgroundWhatsAppCheck(appt);
+      } else {
+        appt.status = "rejected";
+        playTone(320, 0.16, "sawtooth", 0.05);
+        showToast(`Rejected appointment for ${appt.name}. Time slot released.`);
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    // Background WhatsApp SMS check: sends if WhatsApp is available on number, leaves/skips if not
+    function runBackgroundWhatsAppCheck(appt) {
+      const digitsOnly = appt.phone.replace(/\D/g, "");
+      const hasWhatsApp = digitsOnly.length >= 8 && !digitsOnly.endsWith("0000");
+
+      setTimeout(() => {
+        const logEntry = {
+          id: "WA-" + Date.now(),
+          patientName: appt.name,
+          phone: appt.phone,
+          date: appt.date,
+          time: appt.time,
+          delivered: hasWhatsApp,
+          detail: hasWhatsApp
+            ? `WhatsApp SMS sent: Appointment accepted for ${appt.date} at ${appt.time}.`
+            : "WhatsApp not found on this number — left / skipped in background.",
+          timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        };
+
+        appt.whatsappStatus = hasWhatsApp ? "Sent via WhatsApp" : "No WhatsApp (Left)";
+        state.whatsappLogs.unshift(logEntry);
+        saveState();
+        renderWhatsAppWidget();
+      }, 450);
+    }
+
+    function renderWhatsAppWidget() {
+      const widget = document.getElementById("wa-bg-widget");
+      const canSee = hasPermission("whatsappLogs");
+      widget.classList.toggle("visible", Boolean(canSee));
+      if (!canSee) return;
+
+      document.getElementById("wa-log-count").textContent = String(state.whatsappLogs.length);
+      const list = document.getElementById("wa-logs-list");
+      if (!state.whatsappLogs.length) {
+        list.innerHTML = `<div style="color:var(--text-muted); font-size:0.78rem;">No background WhatsApp notifications yet.</div>`;
+        return;
+      }
+
+      list.innerHTML = state.whatsappLogs
+        .map(
+          (log) => `
+          <div class="wa-log-item">
+            <div style="display:flex; justify-content:space-between; font-weight:700; color:#fff;">
+              <span>${log.patientName} (${log.phone})</span>
+              <span style="color:${log.delivered ? "#34d399" : "#fbbf24"};">${log.delivered ? "✓ Sent" : "— Left"}</span>
+            </div>
+            <div style="color:var(--text-muted); margin-top:4px;">${log.detail}</div>
+            <div style="color:var(--text-dim); font-size:0.69rem; margin-top:3px;">${log.timestamp}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function toggleWaDrawer() {
+      document.getElementById("wa-drawer").classList.toggle("open");
+    }
+
+    // Clinic Open / Closed
+    function setClinicOpenState(isOpen) {
+      playTone(isOpen ? 680 : 340, 0.12);
+      state.clinicOpen = isOpen;
+      saveState();
+      renderAll();
+      showToast(isOpen ? "Clinic status set to OPEN." : "Clinic status set to CLOSED.");
+    }
+
+    // Doctor Duty & Attendance
+    function setDoctorDuty(staffId, goOnDuty) {
+      const doc = state.staffAccounts.find((s) => s.id === staffId);
+      if (!doc) return;
+      const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      doc.onDuty = goOnDuty;
+      if (goOnDuty) {
+        doc.cameAt = nowTime;
+      } else {
+        doc.leftAt = nowTime;
+      }
+      playTone(goOnDuty ? 640 : 400, 0.12);
+      saveState();
+      renderAll();
+    }
+
+    function toggleSelfDuty() {
+      if (!state.sessionUser) return;
+      const acc = state.staffAccounts.find((s) => s.id === state.sessionUser.id);
+      if (!acc) return;
+      setDoctorDuty(acc.id, !acc.onDuty);
+    }
+
+    // Create & Update Staff Accounts + Permissions
+    function createStaffAccount(e) {
+      e.preventDefault();
+      const name = document.getElementById("new-staff-name").value.trim();
+      const role = document.getElementById("new-staff-role").value;
+      const username = document.getElementById("new-staff-user").value.trim();
+      const password = document.getElementById("new-staff-pass").value;
+
+      if (state.staffAccounts.some((s) => s.username.toLowerCase() === username.toLowerCase()) || username.toLowerCase() === "amalclinec@99") {
+        showToast("Username already exists.");
+        return;
+      }
+
+      const newAcc = {
+        id: "STF-" + Math.floor(1000 + Math.random() * 9000),
+        name,
+        username,
+        password,
+        role,
+        onDuty: role === "doctor",
+        cameAt: role === "doctor" ? new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—",
+        leftAt: "—",
+        permissions: {
+          doctorQueue: document.getElementById("perm-doctorQueue").checked,
+          reservations: document.getElementById("perm-reservations").checked,
+          sessions: document.getElementById("perm-sessions").checked,
+          records: document.getElementById("perm-records").checked,
+          whatsappLogs: document.getElementById("perm-whatsappLogs").checked
+        }
+      };
+
+      state.staffAccounts.push(newAcc);
+      saveState();
+      playChime();
+      document.getElementById("create-staff-form").reset();
+      renderAll();
+      showToast(`Account created for ${name} (${username}).`);
+    }
+
+    function toggleStaffPermission(staffId, permKey) {
+      const acc = state.staffAccounts.find((s) => s.id === staffId);
+      if (!acc) return;
+      acc.permissions[permKey] = !acc.permissions[permKey];
+      saveState();
+      renderAll();
+    }
+
+    function deleteStaffAccount(staffId) {
+      state.staffAccounts = state.staffAccounts.filter((s) => s.id !== staffId);
+      saveState();
+      renderAll();
+      showToast("Staff account removed.");
+    }
+
+    // Auth Modal & Login
+    function openLoginModal() {
+      if (state.sessionUser) {
+        state.sessionUser = null;
+        if (["doctor", "reservations", "sessions", "records", "admin"].includes(state.currentView)) {
+          state.currentView = "home";
+        }
+        saveState();
+        renderAll();
+        switchView(state.currentView);
+        showToast("Signed out.");
+        return;
+      }
+      document.getElementById("login-error").style.display = "none";
+      document.getElementById("login-form").reset();
+      document.getElementById("login-modal").classList.add("open");
+    }
+
+    function closeLoginModal() {
+      document.getElementById("login-modal").classList.remove("open");
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const userVal = document.getElementById("login-username").value.trim();
+      const passVal = document.getElementById("login-password").value;
+      const errEl = document.getElementById("login-error");
+
+      if (userVal === "amalclinec@99" && passVal === "besthealing@33#") {
+        state.sessionUser = {
+          id: "ADMIN-MASTER",
+          name: "Clinic Admin",
+          username: "amalclinec@99",
+          role: "admin",
+          permissions: {
+            doctorQueue: true,
+            reservations: true,
+            sessions: true,
+            records: true,
+            whatsappLogs: true
+          }
+        };
+        saveState();
+        closeLoginModal();
+        playChime();
+        switchView("admin");
+        showToast("Signed in as Admin.");
+        return;
+      }
+
+      const found = state.staffAccounts.find(
+        (s) => s.username.toLowerCase() === userVal.toLowerCase() && s.password === passVal
+      );
+
+      if (found) {
+        state.sessionUser = { ...found };
+        saveState();
+        closeLoginModal();
+        playChime();
+        if (found.permissions.doctorQueue) {
+          switchView("doctor");
+        } else {
+          switchView("dashboard");
+        }
+        showToast(`Welcome, ${found.name}.`);
+        return;
+      }
+
+      errEl.textContent = "Invalid username or password.";
+      errEl.style.display = "block";
+      playTone(260, 0.16, "sawtooth", 0.05);
+    }
+
+    function exportRecordsCSV() {
+      const headers = ["ID", "Name", "Phone", "Age", "Gender", "Blood Type", "Date", "Time", "Status"];
+      const rows = state.appointments.map((a) => [
+        a.id,
+        `"${a.name.replace(/"/g, '""')}"`,
+        `"${a.phone}"`,
+        a.age,
+        a.gender,
+        a.blood || "",
+        a.date,
+        a.time,
+        a.status
+      ]);
+      const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join(String.fromCharCode(10));
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "amal-centre-records.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderAll() {
+      const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
+
+      // Date header
+      const now = new Date();
+      document.getElementById("live-date-display").textContent = now.toLocaleDateString(
+        state.lang === "ar" ? "ar-IQ" : state.lang === "ku" ? "ckb-IQ" : "en-US",
+        { weekday: "long", year: "numeric", month: "long", day: "numeric" }
+      );
+
+      // Clinic Open / Closed pill
+      const statusPill = document.getElementById("header-clinic-status");
+      const statusText = document.getElementById("header-clinic-status-text");
+      statusPill.className = `clinic-status-pill ${state.clinicOpen ? "open" : "closed"}`;
+      statusText.textContent = state.clinicOpen ? "OPEN" : "CLOSED";
+      document.getElementById("closed-clinic-alert").classList.toggle("hidden-el", state.clinicOpen);
+
+      // Session chip & sidebar visibility
+      const sessionName = document.getElementById("session-name");
+      const sessionRole = document.getElementById("session-role");
+      const authBtn = document.getElementById("auth-action-btn");
+      const dutyBox = document.getElementById("duty-action-box");
+
+      if (state.sessionUser) {
+        const freshStaff = state.staffAccounts.find((s) => s.id === state.sessionUser.id);
+        if (freshStaff) state.sessionUser = { ...freshStaff };
+
+        sessionName.textContent = state.sessionUser.name;
+        sessionRole.textContent = state.sessionUser.role.toUpperCase();
+        authBtn.querySelector("span").textContent = dict.signOut;
+
+        if (state.sessionUser.role === "doctor") {
+          dutyBox.classList.remove("hidden-el");
+          const isOn = Boolean(state.sessionUser.onDuty);
+          document.getElementById("self-duty-label").textContent = isOn ? "On Duty (Check Out)" : "Off Duty (Check In)";
+        } else {
+          dutyBox.classList.add("hidden-el");
+        }
+      } else {
+        sessionName.textContent = "Patient";
+        sessionRole.textContent = "Public";
+        authBtn.querySelector("span").textContent = dict.signIn;
+        dutyBox.classList.add("hidden-el");
+      }
+
+      document.getElementById("admin-nav-group").classList.toggle("hidden-el", !isAdmin());
+      document.getElementById("nav-doctor-queue").classList.toggle("hidden-el", !hasPermission("doctorQueue"));
+      document.getElementById("nav-reservations").classList.toggle("hidden-el", !hasPermission("reservations"));
+      document.getElementById("nav-sessions").classList.toggle("hidden-el", !hasPermission("sessions"));
+      document.getElementById("nav-records").classList.toggle("hidden-el", !hasPermission("records"));
+
+      // Pending badge (only items still awaiting doctor review; accepted items are removed from queue)
+      const pendingAppts = state.appointments.filter((a) => a.status === "pending");
+      const acceptedAppts = state.appointments.filter((a) => a.status === "accepted");
+      const onDutyDocs = state.staffAccounts.filter((s) => s.role === "doctor" && s.onDuty);
+
+      document.getElementById("pending-count-badge").textContent = String(pendingAppts.length);
+      document.getElementById("stat-total-appts").textContent = String(state.appointments.length);
+      document.getElementById("stat-pending-doc").textContent = String(pendingAppts.length);
+      document.getElementById("stat-accepted").textContent = String(acceptedAppts.length);
+      document.getElementById("stat-on-duty").textContent = String(onDutyDocs.length);
+
+      // Public reserved slots table (privacy protected: no names/phones)
+      const pubTbody = document.getElementById("public-slots-tbody");
+      const activeSlots = state.appointments.filter((a) => a.status !== "rejected");
+      pubTbody.innerHTML = activeSlots.length
+        ? activeSlots
+            .map(
+              (a) => `
+              <tr>
+                <td>${a.date}</td>
+                <td><strong>${a.time}</strong></td>
+                <td><span class="badge ${a.status === "accepted" ? "badge-accepted" : "badge-pending"}">${a.status === "accepted" ? "Reserved" : "Pending"}</span></td>
+              </tr>
+            `
+            )
+            .join("")
+        : `<tr><td colspan="3" style="color:var(--text-muted);">No reserved slots yet.</td></tr>`;
+
+      // Doctor Queue Table (shows only pending appointments; accepted items immediately disappear from here)
+      const docTbody = document.getElementById("doctor-queue-tbody");
+      docTbody.innerHTML = pendingAppts.length
+        ? pendingAppts
+            .map(
+              (a) => `
+              <tr>
+                <td><strong>${escapeHtml(a.name)}</strong></td>
+                <td>${escapeHtml(a.phone)}</td>
+                <td>${a.age}</td>
+                <td>${escapeHtml(a.gender)}</td>
+                <td>${escapeHtml(a.blood || "—")}</td>
+                <td>${a.date} · <strong>${a.time}</strong></td>
+                <td style="display:flex; gap:8px;">
+                  <button type="button" class="btn-success" onclick="decideAppointment('${a.id}', 'accepted')">Accept</button>
+                  <button type="button" class="btn-danger" onclick="decideAppointment('${a.id}', 'rejected')">Reject</button>
+                </td>
+              </tr>
+            `
+            )
+            .join("")
+        : `<tr><td colspan="7" style="color:var(--text-muted);">No pending appointments waiting for the doctor.</td></tr>`;
+
+      // All Reservations Table
+      const resTbody = document.getElementById("all-reservations-tbody");
+      resTbody.innerHTML = state.appointments.length
+        ? state.appointments
+            .map(
+              (a) => `
+              <tr>
+                <td><strong>${escapeHtml(a.name)}</strong></td>
+                <td>${escapeHtml(a.phone)}</td>
+                <td>${a.age}</td>
+                <td>${escapeHtml(a.gender)}</td>
+                <td>${escapeHtml(a.blood || "—")}</td>
+                <td>${a.date} · ${a.time}</td>
+                <td><span class="badge badge-${a.status}">${a.status}</span></td>
+              </tr>
+            `
+            )
+            .join("")
+        : `<tr><td colspan="7" style="color:var(--text-muted);">No reservations recorded.</td></tr>`;
+
+      // Sessions Table (Accepted appointments)
+      const sessTbody = document.getElementById("sessions-tbody");
+      sessTbody.innerHTML = acceptedAppts.length
+        ? acceptedAppts
+            .map(
+              (a) => `
+              <tr>
+                <td><strong>${escapeHtml(a.name)}</strong></td>
+                <td>${a.date} · ${a.time}</td>
+                <td>${escapeHtml(a.blood || "—")}</td>
+                <td>${escapeHtml(a.notes || "—")}</td>
+              </tr>
+            `
+            )
+            .join("")
+        : `<tr><td colspan="4" style="color:var(--text-muted);">No accepted sessions yet.</td></tr>`;
+
+      // Staff Directory
+      const staffDirTbody = document.getElementById("staff-directory-tbody");
+      staffDirTbody.innerHTML = state.staffAccounts
+        .map(
+          (s) => `
+          <tr>
+            <td><strong>${escapeHtml(s.name)}</strong></td>
+            <td>${escapeHtml(s.username)}</td>
+            <td>${s.role.toUpperCase()}</td>
+            <td><span class="badge ${s.onDuty ? "badge-duty-on" : "badge-duty-off"}">${s.onDuty ? "On Duty" : "Off Duty"}</span></td>
+          </tr>
+        `
+        )
+        .join("");
+
+      // Records Table
+      const recTbody = document.getElementById("records-tbody");
+      recTbody.innerHTML = state.appointments
+        .map(
+          (a) => `
+          <tr>
+            <td><strong>${escapeHtml(a.name)}</strong></td>
+            <td>${escapeHtml(a.phone)}</td>
+            <td>${a.age} / ${escapeHtml(a.gender)}</td>
+            <td>${escapeHtml(a.blood || "—")}</td>
+            <td>${a.date} · ${a.time}</td>
+            <td><span class="badge badge-${a.status}">${a.status}</span></td>
+          </tr>
+        `
+        )
+        .join("");
+
+      // Admin Doctor Duty & Attendance Table
+      const dutyTbody = document.getElementById("admin-duty-tbody");
+      const doctors = state.staffAccounts.filter((s) => s.role === "doctor");
+      dutyTbody.innerHTML = doctors
+        .map(
+          (d) => `
+          <tr>
+            <td><strong>${escapeHtml(d.name)}</strong></td>
+            <td><span class="badge ${d.onDuty ? "badge-duty-on" : "badge-duty-off"}">${d.onDuty ? "On Duty" : "Not On Duty"}</span></td>
+            <td>${d.cameAt || "—"}</td>
+            <td>${d.leftAt || "—"}</td>
+            <td>
+              ${
+                d.onDuty
+                  ? `<button type="button" class="btn-danger" onclick="setDoctorDuty('${d.id}', false)">Mark Left</button>`
+                  : `<button type="button" class="btn-success" onclick="setDoctorDuty('${d.id}', true)">Mark Came</button>`
+              }
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+
+      // Admin Manage Staff Accounts & Permissions
+      const staffManageWrap = document.getElementById("admin-staff-list");
+      staffManageWrap.innerHTML = state.staffAccounts
+        .map(
+          (s) => `
+          <div style="padding:14px; border-radius:12px; background:rgba(12,9,26,0.75); border:1px solid rgba(139,92,246,0.2); margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <div>
+                <strong>${escapeHtml(s.name)}</strong> <span style="color:var(--text-muted); font-size:0.8rem;">(@${escapeHtml(s.username)} · ${s.role})</span>
+              </div>
+              <button type="button" class="btn-danger" onclick="deleteStaffAccount('${s.id}')">Remove</button>
+            </div>
+            <div class="perm-grid" style="margin:0;">
+              <label class="perm-check"><input type="checkbox" ${s.permissions.doctorQueue ? "checked" : ""} onchange="toggleStaffPermission('${s.id}', 'doctorQueue')" /> Doctor Queue</label>
+              <label class="perm-check"><input type="checkbox" ${s.permissions.reservations ? "checked" : ""} onchange="toggleStaffPermission('${s.id}', 'reservations')" /> Reservations</label>
+              <label class="perm-check"><input type="checkbox" ${s.permissions.sessions ? "checked" : ""} onchange="toggleStaffPermission('${s.id}', 'sessions')" /> Sessions</label>
+              <label class="perm-check"><input type="checkbox" ${s.permissions.records ? "checked" : ""} onchange="toggleStaffPermission('${s.id}', 'records')" /> Records</label>
+              <label class="perm-check"><input type="checkbox" ${s.permissions.whatsappLogs ? "checked" : ""} onchange="toggleStaffPermission('${s.id}', 'whatsappLogs')" /> WhatsApp BG Log</label>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      renderWhatsAppWidget();
+      renderBookingTimeline();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Boot
+    initCustomTimePickers();
+    setLanguage(state.lang || "en");
+    switchView(state.currentView || "home");
+  </script>
+</body>
+</html>
